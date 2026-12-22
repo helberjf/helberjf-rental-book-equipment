@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { getApiError } from "../services/errors.js";
-import { getLanguage, getLocale, t } from "./language.js";
+import { getApiError } from "../services/errors.ts";
+import { getLanguage, getLocale, t } from "./language.ts";
 
 test("language defaults to Brazilian Portuguese in a non-browser test environment", () => {
   assert.equal(getLanguage(), "pt-BR");

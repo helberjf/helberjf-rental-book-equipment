@@ -5,10 +5,11 @@ import { EmptyBlock, ErrorBlock, LoadingBlock, StatusBadge } from "../components
 import { formatCurrency, formatEventDate, toLocalDateKey } from "../domain/rental-utils";
 import api from "../services/axios";
 import { getApiError } from "../services/errors";
+import type { MonthlyReport } from "../types";
 export default function Reports() {
   useLanguage();
   const [month, setMonth] = useState(toLocalDateKey(new Date()).slice(0, 7));
-  const [report, setReport] = useState(null);
+  const [report, setReport] = useState<MonthlyReport | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const load = useCallback(async () => {
@@ -32,6 +33,7 @@ export default function Reports() {
   }, [load]);
   if (loading) return <LoadingBlock label={t("Compiling monthly report")} />;
   if (error) return <ErrorBlock message={error} onRetry={load} />;
+  if (!report) return null;
   return <div className="page-stack report-page">
       <section className="panel report-toolbar no-print">
         <div>

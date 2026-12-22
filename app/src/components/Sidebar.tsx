@@ -31,7 +31,7 @@ const items = [{
 export default function Sidebar({
   open,
   onClose
-}) {
+}: { open: boolean; onClose: () => void }) {
   useLanguage();
   const {
     user,
@@ -64,7 +64,7 @@ export default function Sidebar({
         </div>
       </div>
       <div className="sidebar-user">
-        <div><strong>{user?.name}</strong><small>{t(user?.role)}</small></div>
+        <div><strong>{user?.name}</strong><small>{t(user?.role as string)}</small></div>
         <button onClick={signOut} title={t("Sign out")} aria-label={t("Sign out")}>↪</button>
       </div>
     </aside>;

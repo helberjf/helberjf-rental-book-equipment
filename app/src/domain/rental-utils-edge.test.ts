@@ -8,7 +8,7 @@ import {
   getCalendarDays,
   moneyToCents,
   toLocalDateKey,
-} from "./rental-utils.js";
+} from "./rental-utils.ts";
 
 test("buildEventDateTime rejects an invalid time", () => {
   assert.throws(
@@ -50,8 +50,8 @@ test("getCalendarDays returns a six-week Monday-first grid", () => {
   const days = getCalendarDays("2026-02");
 
   assert.equal(days.length, 42);
-  assert.equal(days[0].key, "2026-01-26");
-  assert.equal(days.at(-1).key, "2026-03-08");
+  assert.equal(days[0]?.key, "2026-01-26");
+  assert.equal(days.at(-1)?.key, "2026-03-08");
   assert.equal(days.filter((day) => day.currentMonth).length, 28);
 });
 

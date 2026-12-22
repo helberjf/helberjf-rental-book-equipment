@@ -1,13 +1,32 @@
 import { useLanguage } from "../context/Language";
 import { t } from "../domain/language";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
 import { useSearchParams } from "react-router-dom";
 import { EmptyBlock, LoadingBlock, StatusBadge } from "../components/RentalUI";
 import { buildEventRange, buildRentalItems, formatCurrency, formatEventDate, moneyToCents, toLocalDateKey } from "../domain/rental-utils";
 import api from "../services/axios";
 import { getApiError } from "../services/errors";
 import EventOperationsEditor from '../components/EventOperationsEditor';
-const initialForm = () => ({
+import type { Employee, Product, Rental } from "../types";
+
+interface RentalForm {
+  date: string;
+  startTime: string;
+  endTime: string;
+  responsibleName: string;
+  responsibleContact: string;
+  responsibleEmail: string;
+  venue: string;
+  finalAmount: string;
+  receivedAmount: string;
+  notes: string;
+  finalNotes: string;
+  employeeFees: Record<number, string>;
+  employeeIds: number[];
+  selectedUnitIds: number[];
+}
+type TextField = Exclude<keyof RentalForm, 'employeeFees' | 'employeeIds' | 'selectedUnitIds'>;
+const initialForm = (): RentalForm => ({
   date: toLocalDateKey(new Date()),
   startTime: "18:00",
   endTime: "22:00",
@@ -23,18 +42,18 @@ const initialForm = () => ({
   employeeIds: [],
   selectedUnitIds: []
 });
-const unitNames = rental => rental.items.flatMap(item => item.units.map(unit => unit.identifier)).join(", ");
+const unitNames = (rental: Rental) => rental.items.flatMap(item => item.units.map(unit => unit.identifier)).join(", ");
 export default function Rentals() {
   useLanguage();
   const [searchParams] = useSearchParams();
-  const [form, setForm] = useState(() => ({
+  const [form, setForm] = useState<RentalForm>(() => ({
     ...initialForm(),
     date: searchParams.get('date') || toLocalDateKey(new Date())
   }));
   const [amountEdited, setAmountEdited] = useState(false);
-  const [products, setProducts] = useState([]);
-  const [employees, setEmployees] = useState([]);
-  const [rentals, setRentals] = useState([]);
+  const [products, setProducts] = useState<Product[]>([]);
+  const [employees, setEmployees] = useState<Employee[]>([]);
+  const [rentals, setRentals] = useState<Rental[]>([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [availabilityVersion, setAvailabilityVersion] = useState(0);
@@ -43,9 +62,9 @@ export default function Rentals() {
   const [notice, setNotice] = useState("");
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState("");
-  const [paymentRental, setPaymentRental] = useState(null);
+  const [paymentRental, setPaymentRental] = useState<Rental | null>(null);
   const [paymentAmount, setPaymentAmount] = useState("");
-  const [operationsRental, setOperationsRental] = useState(null);
+  const [operationsRental, setOperationsRental] = useState<Rental | null>(null);
   const loadRentals = useCallback(async () => {
     const response = await api.get("/api/rentals");
     setRentals(response.data.result);
@@ -95,7 +114,7 @@ export default function Rentals() {
       return matchesStatus && (!term || haystack.includes(term));
     });
   }, [rentals, search, status]);
-  const updateForm = (field, value) => {
+  const updateForm = (field: TextField, value: string) => {
     if (field === 'finalAmount') setAmountEdited(true);
     if (['date', 'startTime', 'endTime'].includes(field)) setAvailabilityLoading(true);
     setForm(current => ({
@@ -107,13 +126,13 @@ export default function Rentals() {
       } : {})
     }));
   };
-  const toggleListValue = (field, value) => {
+  const toggleListValue = (field: 'employeeIds' | 'selectedUnitIds', value: number) => {
     setForm(current => ({
       ...current,
       [field]: current[field].includes(value) ? current[field].filter(item => item !== value) : [...current[field], value]
     }));
   };
-  const submit = async event => {
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setError("");
     setNotice("");
@@ -164,7 +183,7 @@ export default function Rentals() {
       setSaving(false);
     }
   };
-  const confirmDraft = async rental => {
+  const confirmDraft = async (rental: Rental) => {
     setError("");
     try {
       await api.post(`/api/rentals/${rental.id}/confirm`);
@@ -176,7 +195,7 @@ export default function Rentals() {
       setError(getApiError(requestError));
     }
   };
-  const addPayment = async event => {
+  const addPayment = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!paymentRental) return;
     try {
@@ -221,8 +240,8 @@ export default function Rentals() {
           </div>
 
           <div className="form-grid two-columns">
-            <label>{t("Responsible person")}<input required minLength="2" placeholder={t("Full name")} value={form.responsibleName} onChange={e => updateForm("responsibleName", e.target.value)} /></label>
-            <label>{t("Contact")}<input required minLength="5" placeholder={t("Phone or WhatsApp")} value={form.responsibleContact} onChange={e => updateForm("responsibleContact", e.target.value)} /></label>
+            <label>{t("Responsible person")}<input required minLength={2} placeholder={t("Full name")} value={form.responsibleName} onChange={e => updateForm("responsibleName", e.target.value)} /></label>
+            <label>{t("Contact")}<input required minLength={5} placeholder={t("Phone or WhatsApp")} value={form.responsibleContact} onChange={e => updateForm("responsibleContact", e.target.value)} /></label>
             <label>{t("Email")} <span>{t("optional")}</span><input type="email" placeholder="name@example.com" value={form.responsibleEmail} onChange={e => updateForm("responsibleEmail", e.target.value)} /></label>
             <label>{t("Venue")} <span>{t("optional")}</span><input placeholder={t("Event location")} value={form.venue} onChange={e => updateForm("venue", e.target.value)} /></label>
             <label>{t("Amount charged")}<input required type="number" min="0" step="0.01" inputMode="decimal" placeholder="0.00" value={chargedValue} onChange={e => updateForm("finalAmount", e.target.value)} /></label>
@@ -264,7 +283,7 @@ export default function Rentals() {
             </div>}
           </fieldset>
 
-          <label>{t("Notes")} <span>{t("optional")}</span><textarea rows="3" placeholder={t("Access instructions, clothing, special requirements\u2026")} value={form.notes} onChange={e => updateForm("notes", e.target.value)} /></label>
+          <label>{t("Notes")} <span>{t("optional")}</span><textarea rows={3} placeholder={t("Access instructions, clothing, special requirements\u2026")} value={form.notes} onChange={e => updateForm("notes", e.target.value)} /></label>
           <label>{t('Final event notes')} <span>{t('optional')}</span><textarea rows={3} maxLength={4000} placeholder={t('Record returns, incidents and final observations.')} value={form.finalNotes} onChange={e => updateForm('finalNotes',e.target.value)} /></label>
 
           <button className="button button-primary button-wide" disabled={saving || availabilityLoading}>

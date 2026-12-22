@@ -6,7 +6,8 @@ import { ErrorBlock, LoadingBlock, StatusBadge } from "../components/RentalUI";
 import { formatCurrency, formatEventDate } from "../domain/rental-utils";
 import api from "../services/axios";
 import { getApiError } from "../services/errors";
-const cards = data => [{
+import type { DashboardData } from "../types";
+const cards = (data: DashboardData) => [{
   label: t("Events this month"),
   value: data.events,
   hint: t("Confirmed and planned"),
@@ -29,7 +30,7 @@ const cards = data => [{
 }];
 export default function Dashboard() {
   useLanguage();
-  const [data, setData] = useState(null);
+  const [data, setData] = useState<DashboardData | null>(null);
   const [error, setError] = useState("");
   const load = useCallback(async () => {
     setError("");

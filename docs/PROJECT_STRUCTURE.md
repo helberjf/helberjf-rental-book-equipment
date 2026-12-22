@@ -7,7 +7,7 @@ This repository is a small monorepo for a rental-management system. It contains 
 ```text
 business-system/
 ├── api/       Express backend, Prisma database layer, routes, controllers, domain tests
-├── app/       Authenticated React/Vite admin interface
+├── app/       Authenticated React/Vite admin interface, in strict TypeScript
 ├── docs/      Product decisions, migration planning, interview material, historical notes
 └── README.md  English-first project entry point with a Portuguese summary
 ```

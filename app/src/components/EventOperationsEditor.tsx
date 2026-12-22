@@ -1,17 +1,24 @@
-import { useState } from 'react';
+import { useState, type FormEvent } from 'react';
 import { useLanguage } from '../context/Language';
 import { t } from '../domain/language';
 import { formatCurrency, moneyToCents } from '../domain/rental-utils';
 import { getApiError } from '../services/errors';
 import api from '../services/axios';
+import type { Rental } from '../types';
 
-export default function EventOperationsEditor({ rental, onClose, onSaved }) {
+interface EventOperationsEditorProps {
+  rental: Rental;
+  onClose: () => void;
+  onSaved: () => Promise<void>;
+}
+
+export default function EventOperationsEditor({ rental, onClose, onSaved }: EventOperationsEditorProps) {
   useLanguage();
   const [notes, setNotes] = useState(rental.finalNotes || '');
-  const [fees, setFees] = useState(Object.fromEntries(rental.employees.map(e => [e.id, ((e.costCents || 0) / 100).toFixed(2)])));
+  const [fees, setFees] = useState<Record<number, string>>(Object.fromEntries(rental.employees.map(e => [e.id, ((e.costCents || 0) / 100).toFixed(2)])));
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  const save = async event => {
+  const save = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault(); setBusy(true); setError('');
     try {
       await api.patch(`/api/rentals/${rental.id}/operations`, { finalNotes: notes, employeeFees: rental.employees.map(e => ({ employeeId:e.id, costCents:moneyToCents(fees[e.id]) })) });

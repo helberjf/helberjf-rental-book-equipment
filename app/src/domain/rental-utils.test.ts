@@ -5,7 +5,7 @@ import {
   buildEventRange,
   buildRentalItems,
   moneyToCents,
-} from "./rental-utils.js";
+} from "./rental-utils.ts";
 
 test("buildEventDateTime converts Sao Paulo event time to UTC", () => {
   assert.equal(
