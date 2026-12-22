@@ -6,17 +6,18 @@ import { ErrorBlock, LoadingBlock, StatusBadge } from "../components/RentalUI";
 import { formatEventDate, getCalendarDays, toLocalDateKey } from "../domain/rental-utils";
 import api from "../services/axios";
 import { getApiError } from "../services/errors";
+import type { CalendarEvent, StaffBooking } from "../types";
 const weekdays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-const changeMonth = (month, amount) => {
-  const [year, monthNumber] = month.split("-").map(Number);
+const changeMonth = (month: string, amount: number) => {
+  const [year = NaN, monthNumber = NaN] = month.split("-").map(Number);
   const value = new Date(Date.UTC(year, monthNumber - 1 + amount, 1));
   return value.toISOString().slice(0, 7);
 };
 export default function Calendar() {
   useLanguage();
   const [month, setMonth] = useState(toLocalDateKey(new Date()).slice(0, 7));
-  const [events, setEvents] = useState([]);
-  const [selected, setSelected] = useState(null);
+  const [events, setEvents] = useState<CalendarEvent[]>([]);
+  const [selected, setSelected] = useState<CalendarEvent | null>(null);
   const [selectedDay, setSelectedDay] = useState(toLocalDateKey(new Date()));
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -25,8 +26,8 @@ export default function Calendar() {
     setLoading(true);
     setError("");
     try {
-      const startAt = new Date(`${days[0].key}T03:00:00.000Z`);
-      const lastDate = new Date(`${days.at(-1).key}T03:00:00.000Z`);
+      const startAt = new Date(`${days[0]!.key}T03:00:00.000Z`);
+      const lastDate = new Date(`${days.at(-1)!.key}T03:00:00.000Z`);
       lastDate.setUTCDate(lastDate.getUTCDate() + 1);
       const [response, staff] = await Promise.all([api.get("/api/calendar/events", {
         params: {
@@ -34,7 +35,7 @@ export default function Calendar() {
           endAt: lastDate.toISOString()
         }
       }), api.get('/api/staff-bookings')]);
-      setEvents([...response.data.result, ...staff.data.result.map(b => ({
+      setEvents([...response.data.result, ...staff.data.result.map((b: StaffBooking): CalendarEvent => ({
         id: `staff-${b.id}`,
         start: b.startAt,
         end: b.endAt,
@@ -55,7 +56,7 @@ export default function Calendar() {
     void load();
   }, [load]);
   const eventsByDay = useMemo(() => {
-    const grouped = new Map();
+    const grouped = new Map<string, CalendarEvent[]>();
     days.forEach(day => {
       const from = new Date(`${day.key}T00:00:00-03:00`);
       const until = new Date(from.getTime() + 86400000);

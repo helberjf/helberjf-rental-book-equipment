@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
-const page = (name) => readFileSync(new URL(`../pages/${name}.jsx`, import.meta.url), "utf8");
+const page = (name: string) => readFileSync(new URL(`../pages/${name}.tsx`, import.meta.url), "utf8");
 
 test("calendar combines event and staff schedules and exposes date navigation", () => {
   const source = page("Calendar");

@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import { getLanguage, setLanguage, t } from '../domain/language';
-const subscribe = (callback) => {
+const subscribe = (callback: () => void) => {
   window.addEventListener('rental-language', callback);
   return () => window.removeEventListener('rental-language', callback);
 };

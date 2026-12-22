@@ -2,7 +2,7 @@ import { useLanguage } from "../context/Language";
 import { t } from "../domain/language";
 export function StatusBadge({
   status
-}) {
+}: { status: string }) {
   useLanguage();
   return <span className={`status-badge status-${String(status).toLowerCase().replace("_", "-")}`}>
       {t(String(status))}
@@ -10,7 +10,7 @@ export function StatusBadge({
 }
 export function LoadingBlock({
   label = t("Loading data")
-}) {
+}: { label?: string }) {
   useLanguage();
   return <div className="state-panel" role="status">
       <span className="spinner" />
@@ -20,7 +20,7 @@ export function LoadingBlock({
 export function ErrorBlock({
   message,
   onRetry
-}) {
+}: { message: string; onRetry?: () => void }) {
   useLanguage();
   return <div className="state-panel state-error" role="alert">
       <strong>{t("We could not load this information.")}</strong>
@@ -31,7 +31,7 @@ export function ErrorBlock({
 export function EmptyBlock({
   title,
   text
-}) {
+}: { title: string; text: string }) {
   useLanguage();
   return <div className="state-panel">
       <strong>{t(title)}</strong>

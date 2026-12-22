@@ -1,6 +1,6 @@
 import { useLanguage } from "../context/Language";
 import { t } from "../domain/language";
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import api from "../services/axios";
@@ -19,7 +19,7 @@ export default function Signin() {
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
   if (user) return <Navigate to="/admin" replace />;
-  const submit = async event => {
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setSaving(true);
     setError("");
@@ -29,7 +29,7 @@ export default function Signin() {
         password
       });
       signIn(response.data.result.user, response.data.result.token);
-      navigate(location.state?.from || "/admin", {
+      navigate((location.state as { from?: string } | null)?.from || "/admin", {
         replace: true
       });
     } catch (requestError) {
@@ -56,7 +56,7 @@ export default function Signin() {
           <p>{t("Sign in to open the rental management workspace.")}</p>
           {error && <div className="notice notice-error">{error}</div>}
           <label>{t("Email address")}<input autoFocus type="email" required value={email} onChange={event => setEmail(event.target.value)} /></label>
-          <label>{t("Password")}<input type="password" required minLength="8" value={password} onChange={event => setPassword(event.target.value)} /></label>
+          <label>{t("Password")}<input type="password" required minLength={8} value={password} onChange={event => setPassword(event.target.value)} /></label>
           <button className="button button-primary button-wide" disabled={saving}>{saving ? t("Signing in\u2026") : t("Sign in")}</button>
           <small>{t("Access is limited to authorized staff.")} <Link className="text-link" to="/">{t('Back to website')}</Link></small>
         </form>

@@ -1,10 +1,18 @@
-import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import api from "../services/axios";
+import type { ApiResult, User } from "../types";
 
-const AuthContext = createContext(null);
+interface AuthContextValue {
+  user: User | null;
+  loading: boolean;
+  signIn(nextUser: User, token: string): void;
+  signOut(): void;
+}
 
-export const AuthProvider = ({ children }) => {
-  const [user, setUser] = useState(null);
+const AuthContext = createContext<AuthContextValue | null>(null);
+
+export const AuthProvider = ({ children }: { children: ReactNode }) => {
+  const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(() =>
     Boolean(localStorage.getItem("rental-book-token")),
   );
@@ -14,7 +22,7 @@ export const AuthProvider = ({ children }) => {
     const token = localStorage.getItem("rental-book-token");
     if (!token) return undefined;
 
-    api.get("/api/auth/me")
+    api.get<ApiResult<User>>("/api/auth/me")
       .then((response) => { if (active) setUser(response.data.result); })
       .catch(() => {
         localStorage.removeItem("rental-book-token");
@@ -25,7 +33,7 @@ export const AuthProvider = ({ children }) => {
     return () => { active = false; };
   }, []);
 
-  const value = useMemo(() => ({
+  const value = useMemo<AuthContextValue>(() => ({
     user,
     loading,
     signIn(nextUser, token) {
@@ -41,5 +49,6 @@ export const AuthProvider = ({ children }) => {
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 };
 
+// Every route renders inside <AuthProvider> (see App.tsx).
 // eslint-disable-next-line react-refresh/only-export-components
-export const useAuth = () => useContext(AuthContext);
+export const useAuth = () => useContext(AuthContext) as AuthContextValue;

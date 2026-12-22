@@ -2,7 +2,7 @@ import { useLanguage } from "../context/Language";
 import { t, getLocale } from "../domain/language";
 import { useLocation } from "react-router-dom";
 import LanguageSelect from "../context/Language";
-const titles = {
+const titles: Record<string, [string, string]> = {
   "/admin": ["Overview", "Your event operation at a glance"],
   "/admin/calendar": ["Calendar", "Equipment availability across every event"],
   "/admin/rentals": ["Events", "Create and manage equipment rentals"],
@@ -12,10 +12,10 @@ const titles = {
 };
 export default function Navbar({
   onMenu
-}) {
+}: { onMenu: () => void }) {
   useLanguage();
   const location = useLocation();
-  const [title, subtitle] = titles[location.pathname] ?? titles["/admin"];
+  const [title, subtitle] = titles[location.pathname] ?? titles["/admin"]!;
   return <header className="topbar">
       <button className="menu-button" onClick={onMenu} aria-label={t("Open navigation")}>☰</button>
       <div>

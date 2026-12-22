@@ -67,7 +67,14 @@ const STEPS = [
   { title: "Curta a festa", text: "A equipe chega antes, monta tudo e cuida da atração do começo ao fim." },
 ];
 
-function Photo({ file, alt, icon, className }) {
+interface PhotoProps {
+  file: string;
+  alt: string;
+  icon?: string;
+  className?: string;
+}
+
+function Photo({ file, alt, icon, className }: PhotoProps) {
   const [failed, setFailed] = useState(false);
 
   if (failed) {

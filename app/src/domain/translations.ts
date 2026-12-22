@@ -1,4 +1,4 @@
-export const pt = {
+export const pt: Record<string, string> = {
   'Edit':'Editar','Delete':'Excluir','Edit employee':'Editar funcionário','Delete employee':'Excluir funcionário','Delete equipment':'Excluir equipamento',
   'Employee saved.':'Funcionário salvo.','Employee deleted.':'Funcionário excluído.','Equipment deleted.':'Equipamento excluído.',
   'History is preserved. Upcoming bookings prevent deletion.':'O histórico será preservado. Reservas futuras ou em andamento impedem a exclusão.',
