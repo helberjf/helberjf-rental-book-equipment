@@ -17,7 +17,7 @@ Intervals are half-open: `[start, end)`. An event ending at 18:00 can be followe
 ## Architecture and code tour
 
 ```text
-React/Vite administration → Express API → domain services → repositories → Prisma/PostgreSQL
+React/Vite/TypeScript administration → Express API → domain services → repositories → Prisma/PostgreSQL
 ```
 
 | Location | Responsibility |
