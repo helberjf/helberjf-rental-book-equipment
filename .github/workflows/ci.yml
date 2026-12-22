@@ -34,7 +34,7 @@ jobs:
       - run: npm run build
 
   app:
-    name: Admin app (lint, tests, build)
+    name: Admin app (lint, typecheck, tests, build)
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -48,5 +48,6 @@ jobs:
           cache-dependency-path: app/package-lock.json
       - run: npm ci
       - run: npm run lint
+      - run: npm run typecheck
       - run: npm test
       - run: npm run build
