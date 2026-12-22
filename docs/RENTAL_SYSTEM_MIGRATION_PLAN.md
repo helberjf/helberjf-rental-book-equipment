@@ -27,9 +27,9 @@ existing.blockedUntil > requested.blockedFrom
 
 Intervals follow `[start, end)`: start is inclusive and end is exclusive. This allows one event ending at 17:00 and another starting at 17:00 to use the same unit, unless a buffer rule is configured.
 
-## Existing Base
+## Starting point
 
-The imported base already contains:
+The open-source starter provided:
 
 - Express backend;
 - Prisma ORM;
@@ -40,7 +40,7 @@ The imported base already contains:
 - React + Vite admin app;
 - React + Vite public store app.
 
-This is useful as a starting point, but the inherited domain is closer to an ecommerce/clothing rental workflow. The new project must progressively replace that with a generic event-equipment workflow.
+This was useful as a starting point, but its domain was closer to an ecommerce/clothing rental workflow. The new project must progressively replace that with a generic event-equipment workflow.
 
 ## What Can Be Reused
 
