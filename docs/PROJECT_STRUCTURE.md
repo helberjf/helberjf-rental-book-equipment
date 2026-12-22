@@ -8,7 +8,6 @@ This repository is a small monorepo for a rental-management system. It contains 
 business-system/
 ├── api/       Express backend, Prisma database layer, routes, controllers, domain tests
 ├── app/       Authenticated React/Vite admin interface
-├── store/     Public React/Vite storefront foundation
 ├── docs/      Product decisions, migration planning, interview material, historical notes
 └── README.md  English-first project entry point with a Portuguese summary
 ```
@@ -52,9 +51,9 @@ The API still contains inherited routes for users, products, payments, promotion
 
 Some legacy screens remain from the original rental/ecommerce base, but the current product baseline already includes the core operational workspace for products, physical units, employees, event rentals, availability, payments, calendars, reports, responsive layouts, and bilingual administration.
 
-## `store/` — public interface
+## Public quote flow (planned)
 
-`store/` is the public-facing React/Vite foundation. It currently has the shared layout and home entry point from the original base project. The intended future flow is:
+The public landing page lives in `app/` at the landing route. The planned public flow is:
 
 ```text
 Landing page -> public catalog -> quote request -> admin conversion into a rental
@@ -80,4 +79,4 @@ It should not create confirmed bookings directly. Confirmation belongs to the ba
 
 ## Organization principle
 
-The active product code stays in `api/`, `app/`, and `store/`. Product decisions and user-facing explanations live in `docs/`. Historical scratch files are kept under `docs/notes/` so they remain available without competing with the project entry point.
+The active product code stays in `api/` and `app/`. Product decisions and user-facing explanations live in `docs/`. Historical scratch files are kept under `docs/notes/` so they remain available without competing with the project entry point.
