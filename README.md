@@ -1,6 +1,10 @@
 # Rental Book Equipment
 
+[![CI](https://github.com/helberjf/helberjf-rental-book-equipment/actions/workflows/ci.yml/badge.svg)](https://github.com/helberjf/helberjf-rental-book-equipment/actions/workflows/ci.yml)
+
 A full-stack operations system for renting individual event-equipment units, scheduling staff and tracking payments. The central domain problem is **availability over a time interval**, including overnight events, rather than simply marking a calendar day as unavailable.
+
+It started from an open-source rental-management starter and was rebuilt around event equipment for a real client, Robô de LED JF.
 
 ## Review the main workflow
 
@@ -22,7 +26,6 @@ React/Vite administration → Express API → domain services → repositories �
 | [api/src/services/rental.service.ts](api/src/services/rental.service.ts) | Booking validation, reservation intervals and financial views. |
 | [api/src/repositories/rental.repository.ts](api/src/repositories/rental.repository.ts) | Transactional confirmation, advisory locks and overlap queries. |
 | [api/src/domain](api/src/domain) | Availability and financial rules with focused tests. |
-| [store](store) | Inherited storefront, outside the current operational flow. |
 
 Confirmation locks the rental, relevant equipment products and physical units within a PostgreSQL transaction, then checks availability before creating active reservations. This is a concrete concurrency mechanism; any new booking writer must participate in the same locking protocol. It should not be described as a universal database constraint covering arbitrary direct writes.
 
@@ -50,7 +53,7 @@ npm run dev
 
 ## Decisions and trade-offs
 
-The interval model and legacy-store separation are documented in the [migration plan](docs/RENTAL_SYSTEM_MIGRATION_PLAN.md). The table also explains the implications of the current source.
+The interval model and the migration path are documented in the [migration plan](docs/RENTAL_SYSTEM_MIGRATION_PLAN.md). The table also explains the implications of the current source.
 
 | Choice | Benefit | Cost or boundary |
 | --- | --- | --- |

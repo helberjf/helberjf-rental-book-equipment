@@ -45,7 +45,7 @@ Request -> availability check -> event booking -> staff/equipment assignment
 2. **Physical units matter.** The product type and the exact rentable unit must be distinguishable.
 3. **The backend is the source of truth.** Interfaces can suggest availability, but confirmation must be validated by the API.
 4. **Operators come first.** The most important workflow is fast and safe internal event management.
-5. **Be explicit about product maturity.** Implemented behavior, inherited foundation, and roadmap items must remain visibly separate.
+5. **Be explicit about product maturity.** Implemented behavior and roadmap items must remain visibly separate.
 6. **Keep the domain generic.** LED equipment is seed data, not a hard-coded product rule.
 
 ## 5. Users and needs
@@ -83,7 +83,7 @@ Needs visibility into revenue, outstanding amounts, upcoming events, operational
 - Direct, automatically confirmed public bookings without operator approval.
 - A full accounting system or tax platform.
 - General-purpose ERP functionality.
-- Replacing every inherited module before the event workflow is reliable.
+- Replacing every older module before the event workflow is reliable.
 - Hard-coding the product around only LED equipment.
 
 ## 7. Core user journeys
@@ -270,7 +270,7 @@ The current product baseline includes the admin workflow for equipment, team, ev
 | --- | --- | --- |
 | Timezone ambiguity | Event dates and times can be interpreted differently by the API, database, and browser. | Define one business timezone and test date serialization explicitly. |
 | Concurrent confirmations | Two operators could select the same unit at nearly the same time. | Revalidate inside a transaction and add persistence-level protection. |
-| Legacy modules | Inherited screens can obscure the target event workflow. | Keep migration boundaries documented and prioritize operator journeys. |
+| Older modules | Older screens can obscure the target event workflow. | Keep migration boundaries documented and prioritize operator journeys. |
 | Seed data misuse | Demo credentials or sample values must not leak into production. | Separate disposable seed data from production provisioning and document it. |
 | Public promise vs internal truth | A public quote request must not imply confirmed availability. | Keep quote requests separate from administrative confirmation. |
 

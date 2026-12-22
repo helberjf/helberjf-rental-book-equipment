@@ -1,6 +1,6 @@
 # Recruiter Guide
 
-Use this document as a speaking guide when presenting the project to a recruiter, hiring manager, or technical interviewer. The project is intentionally described with clear boundaries between implemented work, inherited foundation, and planned work.
+Use this document as a speaking guide when presenting the project to a recruiter, hiring manager, or technical interviewer. The project is intentionally described with clear boundaries between implemented work and planned work.
 
 ## 30-second pitch
 
@@ -10,7 +10,7 @@ Use this document as a speaking guide when presenting the project to a recruiter
 
 You can present it in this order:
 
-> I started from an existing rental-management foundation and adapted it into an event-equipment rental system. The first real use case is a company that rents equipment such as LED robots and an LED swing, but the model supports any rentable asset that needs scheduling, unit tracking, payments, staff assignment, and reporting.
+> I started from an open-source rental-management starter and rebuilt it into an event-equipment rental system. The first real use case is a company that rents equipment such as LED robots and an LED swing, but the model supports any rentable asset that needs scheduling, unit tracking, payments, staff assignment, and reporting.
 
 > The repository is organized as a monorepo. `api` contains the Express backend, Prisma schema, migrations, seed, repositories, services, routes, and domain tests. `app` is the authenticated admin interface with equipment, team, calendar, payments, reports, mobile layouts, and language switching. `store` remains a separate public storefront foundation, while the current public marketing experience lives in the admin application's landing route.
 
@@ -69,7 +69,7 @@ The availability tests read like business scenarios. They demonstrate valid reus
 
 ### Being explicit about migration status
 
-The repository still contains inherited clothing/ecommerce concepts such as sizes, colors, stock-oriented dashboards, and legacy routes. I keep that context visible and describe the project as an active migration instead of claiming that the target model is already complete.
+Some older modules still use general retail concepts such as sizes, colors and stock-oriented dashboards. I describe the project as an active migration toward the event-equipment model instead of claiming that the target model is already complete.
 
 ## Questions you may be asked
 
@@ -83,7 +83,7 @@ The domain and service layers detect interval conflicts and return unavailable u
 
 ### Why is the codebase mixed between JavaScript and TypeScript?
 
-The project began from an existing JavaScript backend. The newer API path uses TypeScript services, repositories, schemas, and controllers, while some inherited modules remain in JavaScript. This lets the operational domain move forward while legacy modules are retired incrementally.
+The newer API path uses TypeScript services, repositories, schemas, and controllers, while some older modules remain in JavaScript. This lets the operational domain move forward while the remaining JavaScript modules are migrated incrementally.
 
 ### Why are there three applications?
 
@@ -95,7 +95,7 @@ I would finish the public quote-request flow, add CI and production observabilit
 
 ### How would you improve the project before production?
 
-I would finish the generic schema and migrations, add API integration and end-to-end tests, introduce database-level concurrency protection, clean up inherited modules, add environment and deployment documentation, and add CI for tests, typechecking, and frontend builds.
+I would finish the generic schema and migrations, add API integration and end-to-end tests, introduce database-level concurrency protection, finish migrating the remaining JavaScript modules, add environment and deployment documentation, and add CI for tests, typechecking, and frontend builds.
 
 ### How do you know the availability rule is correct?
 

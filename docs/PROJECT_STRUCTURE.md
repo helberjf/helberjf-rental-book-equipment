@@ -8,7 +8,6 @@ This repository is a small monorepo for a rental-management system. It contains 
 business-system/
 ├── api/       Express backend, Prisma database layer, routes, controllers, domain tests
 ├── app/       Authenticated React/Vite admin interface
-├── store/     Public React/Vite storefront foundation
 ├── docs/      Product decisions, migration planning, interview material, historical notes
 └── README.md  English-first project entry point with a Portuguese summary
 ```
@@ -44,17 +43,17 @@ The most representative module for the target domain is [`api/src/domain/availab
 - quantity-based products;
 - suggested available units.
 
-The API still contains inherited routes for users, products, payments, promotions, carts, wishlists, and administration alongside the newer typed rental, catalog, staff, and service modules. This mixed structure is an explicit migration boundary and should become more consistent as the product stabilizes.
+The API still contains older JavaScript routes for users, products, payments, promotions, carts, wishlists, and administration alongside the newer typed rental, catalog, staff, and service modules. This mixed structure is an explicit migration boundary and should become more consistent as the product stabilizes.
 
 ## `app/` — admin interface
 
 `app/` is the authenticated administrative interface. It contains the application shell, authentication guard, navigation layout, dashboard, catalog and equipment screens, team management, event operations, calendar, rentals, returns, payments, reservations, reports, audit logs, and the public-facing landing page.
 
-Some legacy screens remain from the original rental/ecommerce base, but the current product baseline already includes the core operational workspace for products, physical units, employees, event rentals, availability, payments, calendars, reports, responsive layouts, and bilingual administration.
+Some older screens still use general retail concepts, but the current product baseline already includes the core operational workspace for products, physical units, employees, event rentals, availability, payments, calendars, reports, responsive layouts, and bilingual administration.
 
-## `store/` — public interface
+## Public quote flow (planned)
 
-`store/` is the public-facing React/Vite foundation. It currently has the shared layout and home entry point from the original base project. The intended future flow is:
+The public landing page lives in `app/` at the landing route. The planned public flow is:
 
 ```text
 Landing page -> public catalog -> quote request -> admin conversion into a rental
@@ -75,9 +74,9 @@ It should not create confirmed bookings directly. Confirmation belongs to the ba
 1. Read the root [`README.md`](../README.md) to understand the business problem and current status.
 2. Open [`api/src/domain/availability/availability.service.ts`](../api/src/domain/availability/availability.service.ts) to see the central rule.
 3. Read [`availability.service.test.ts`](../api/src/domain/availability/availability.service.test.ts) to see the behavior expressed as examples.
-4. Skim the Prisma schema and route folders to understand the inherited foundation.
+4. Skim the Prisma schema and route folders to understand the data model.
 5. Read the [`recruiter guide`](RECRUITER_GUIDE.md) before presenting the project.
 
 ## Organization principle
 
-The active product code stays in `api/`, `app/`, and `store/`. Product decisions and user-facing explanations live in `docs/`. Historical scratch files are kept under `docs/notes/` so they remain available without competing with the project entry point.
+The active product code stays in `api/` and `app/`. Product decisions and user-facing explanations live in `docs/`. Historical scratch files are kept under `docs/notes/` so they remain available without competing with the project entry point.
