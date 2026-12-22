@@ -18,7 +18,6 @@ pnpm-debug.log*
 /dist/
 /build/
 app/dist/
-store/dist/
 api/dist/
 
 # Caches
