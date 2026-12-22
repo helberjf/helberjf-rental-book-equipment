@@ -2,6 +2,8 @@
 
 A full-stack operations system for renting individual event-equipment units, scheduling staff and tracking payments. The central domain problem is **availability over a time interval**, including overnight events, rather than simply marking a calendar day as unavailable.
 
+It started from an open-source rental-management starter and was rebuilt around event equipment for a real client, Robô de LED JF.
+
 ## Review the main workflow
 
 1. Register equipment types and uniquely identified physical units, plus staff members and their standalone reservations.
@@ -49,7 +51,7 @@ npm run dev
 
 ## Decisions and trade-offs
 
-The interval model and legacy-store separation are documented in the [migration plan](docs/RENTAL_SYSTEM_MIGRATION_PLAN.md). The table also explains the implications of the current source.
+The interval model and the migration path are documented in the [migration plan](docs/RENTAL_SYSTEM_MIGRATION_PLAN.md). The table also explains the implications of the current source.
 
 | Choice | Benefit | Cost or boundary |
 | --- | --- | --- |

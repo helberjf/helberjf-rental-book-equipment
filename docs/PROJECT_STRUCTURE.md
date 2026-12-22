@@ -43,13 +43,13 @@ The most representative module for the target domain is [`api/src/domain/availab
 - quantity-based products;
 - suggested available units.
 
-The API still contains inherited routes for users, products, payments, promotions, carts, wishlists, and administration alongside the newer typed rental, catalog, staff, and service modules. This mixed structure is an explicit migration boundary and should become more consistent as the product stabilizes.
+The API still contains older JavaScript routes for users, products, payments, promotions, carts, wishlists, and administration alongside the newer typed rental, catalog, staff, and service modules. This mixed structure is an explicit migration boundary and should become more consistent as the product stabilizes.
 
 ## `app/` — admin interface
 
 `app/` is the authenticated administrative interface. It contains the application shell, authentication guard, navigation layout, dashboard, catalog and equipment screens, team management, event operations, calendar, rentals, returns, payments, reservations, reports, audit logs, and the public-facing landing page.
 
-Some legacy screens remain from the original rental/ecommerce base, but the current product baseline already includes the core operational workspace for products, physical units, employees, event rentals, availability, payments, calendars, reports, responsive layouts, and bilingual administration.
+Some older screens still use general retail concepts, but the current product baseline already includes the core operational workspace for products, physical units, employees, event rentals, availability, payments, calendars, reports, responsive layouts, and bilingual administration.
 
 ## Public quote flow (planned)
 
@@ -74,7 +74,7 @@ It should not create confirmed bookings directly. Confirmation belongs to the ba
 1. Read the root [`README.md`](../README.md) to understand the business problem and current status.
 2. Open [`api/src/domain/availability/availability.service.ts`](../api/src/domain/availability/availability.service.ts) to see the central rule.
 3. Read [`availability.service.test.ts`](../api/src/domain/availability/availability.service.test.ts) to see the behavior expressed as examples.
-4. Skim the Prisma schema and route folders to understand the inherited foundation.
+4. Skim the Prisma schema and route folders to understand the data model.
 5. Read the [`recruiter guide`](RECRUITER_GUIDE.md) before presenting the project.
 
 ## Organization principle
