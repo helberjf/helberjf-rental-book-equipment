@@ -12,7 +12,7 @@ You can present it in this order:
 
 > I started from an open-source rental-management starter and rebuilt it into an event-equipment rental system. The first real use case is a company that rents equipment such as LED robots and an LED swing, but the model supports any rentable asset that needs scheduling, unit tracking, payments, staff assignment, and reporting.
 
-> The repository is organized as a monorepo. `api` contains the Express backend, Prisma schema, migrations, seed, repositories, services, routes, and domain tests. `app` is the authenticated admin interface with equipment, team, calendar, payments, reports, mobile layouts, and language switching. `store` remains a separate public storefront foundation, while the current public marketing experience lives in the admin application's landing route.
+> The repository is organized as a monorepo. `api` contains the Express backend, Prisma schema, migrations, seed, repositories, services, routes, and domain tests. `app` is the authenticated admin interface with equipment, team, calendar, payments, reports, mobile layouts, and language switching. The public marketing experience lives in the admin application's landing route.
 
 > The main domain decision is time-based availability. A unit is blocked from a start time to an end time, optionally expanded by preparation or teardown buffers. Two reservations conflict only when the intervals overlap. The availability service is isolated from HTTP code and currently tests non-overlapping same-day usage, overlapping reservations, exclusive interval ends, buffers, maintenance, unavailable statuses, quantity-based products, and unit suggestions.
 
@@ -81,9 +81,9 @@ The core operational baseline is implemented: equipment and staff management, ev
 
 The domain and service layers detect interval conflicts and return unavailable units. The API also performs confirmation-time validation. The next hardening step is to make the concurrency guarantee explicit at the persistence boundary so simultaneous confirmations cannot both reserve the same unit. That final guarantee should be described as in progress until it is verified under concurrent load.
 
-### Why is the codebase mixed between JavaScript and TypeScript?
+### Is the API fully typed?
 
-The newer API path uses TypeScript services, repositories, schemas, and controllers, while some older modules remain in JavaScript. This lets the operational domain move forward while the remaining JavaScript modules are migrated incrementally.
+Yes. The API is TypeScript end to end: routes, controllers, services, repositories and schemas. The JavaScript modules that came with the starter were never mounted by the TypeScript app, so they were removed rather than migrated.
 
 ### Why are there three applications?
 
@@ -95,7 +95,7 @@ I would finish the public quote-request flow, add CI and production observabilit
 
 ### How would you improve the project before production?
 
-I would finish the generic schema and migrations, add API integration and end-to-end tests, introduce database-level concurrency protection, finish migrating the remaining JavaScript modules, add environment and deployment documentation, and add CI for tests, typechecking, and frontend builds.
+I would finish the generic schema and migrations, add API integration and end-to-end tests, introduce database-level concurrency protection, and add environment and deployment documentation.
 
 ### How do you know the availability rule is correct?
 
