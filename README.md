@@ -1,6 +1,6 @@
 # Rental Book Equipment
 
-[![CI](https://github.com/helberjf/helberjf-rental-book-equipment/actions/workflows/ci.yml/badge.svg)](https://github.com/helberjf/helberjf-rental-book-equipment/actions/workflows/ci.yml)
+[![CI](https://github.com/helberjf/rental-book-equipment/actions/workflows/ci.yml/badge.svg)](https://github.com/helberjf/rental-book-equipment/actions/workflows/ci.yml)
 
 A full-stack operations system for renting individual event-equipment units, scheduling staff and tracking payments. The central domain problem is **availability over a time interval**, including overnight events, rather than simply marking a calendar day as unavailable.
 
