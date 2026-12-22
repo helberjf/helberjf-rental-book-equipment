@@ -20,17 +20,17 @@ api/
 │   ├── schema.prisma                 Current database model
 │   └── migrations/                   Database migration history
 ├── src/
-│   ├── controllers/                  Request-facing operations, including event rentals
+│   ├── controllers/                  Request-facing operations for auth and event rentals
 │   ├── domain/                       Availability and rental financial rules with tests
-│   ├── lib/                          Prisma infrastructure clients
-│   ├── middlewares/                  CORS, authentication, authorization, uploads
+│   ├── lib/                          Prisma client
+│   ├── middlewares/                  Authentication
 │   ├── repositories/                 Persistence boundaries for users, rentals, products, staff, and payments
 │   ├── routes/                       API route registration
 │   ├── schemas/                      Request validation and workflow schemas
 │   ├── services/                     Authentication, rental, and staff-availability workflows
-│   └── utils/                        Response helpers
-├── app.js                            Express application configuration
-└── server.js                         HTTP server entry point
+│   ├── app.ts                        Express application configuration
+│   └── server.ts                     HTTP server entry point
+└── api/index.ts                      Vercel function entry point
 ```
 
 The most representative module for the target domain is [`api/src/domain/availability/`](../api/src/domain/availability/). It is intentionally separated from HTTP concerns and currently has tests for:
@@ -43,7 +43,7 @@ The most representative module for the target domain is [`api/src/domain/availab
 - quantity-based products;
 - suggested available units.
 
-The API still contains older JavaScript routes for users, products, payments, promotions, carts, wishlists, and administration alongside the newer typed rental, catalog, staff, and service modules. This mixed structure is an explicit migration boundary and should become more consistent as the product stabilizes.
+The API is TypeScript end to end. The JavaScript routes and controllers inherited from the starter (users, payments, promotions, carts, wishlists and the old admin module) were removed because `src/app.ts` never mounted them.
 
 ## `app/` — admin interface
 
