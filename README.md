@@ -22,7 +22,6 @@ React/Vite administration → Express API → domain services → repositories �
 | [api/src/services/rental.service.ts](api/src/services/rental.service.ts) | Booking validation, reservation intervals and financial views. |
 | [api/src/repositories/rental.repository.ts](api/src/repositories/rental.repository.ts) | Transactional confirmation, advisory locks and overlap queries. |
 | [api/src/domain](api/src/domain) | Availability and financial rules with focused tests. |
-| [store](store) | Inherited storefront, outside the current operational flow. |
 
 Confirmation locks the rental, relevant equipment products and physical units within a PostgreSQL transaction, then checks availability before creating active reservations. This is a concrete concurrency mechanism; any new booking writer must participate in the same locking protocol. It should not be described as a universal database constraint covering arbitrary direct writes.
 
